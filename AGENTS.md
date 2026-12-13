@@ -10,15 +10,15 @@
 
 ## 2. מבנה התיקיות והקבצים
 הפרויקט מחולק לשכבות לפי תחומי אחריות:
-* `config/db.js` – הגדרת החיבור למסד הנתונים (`connectDB`)[cite: 2].
-* `models/` – סכימות Mongoose (`products.js`, `users.js`, `orders.js`)[cite: 1, 2].
-* `conrollers/` – לוגיקה עסקית וטיפול בבקשות (`products.js`, `users.js`, `orders.js`)[cite: 2].
-* `routes/` – הגדרת נתיבי ה-API וחיבור לולידציות ולקונטרולרים (`products.js`, `users.js`, `orders.js`)[cite: 2].
-* `validations/` – סכימות Joi לבדיקת תקינות הקלט (`products.js`, `users.js`, `orders.js`)[cite: 2].
-* `middlewares/` – פונקציות ביניים: `validatejoi.js` (`validateBody`), `errors.js` (`errorHandler`, `pathNotFound`), `custom.js` (`printMsg`)[cite: 2, 6].
-* `utils/AppError.js` – מחלקת שגיאות מותאמת אישית היורשת מ-`Error`.
-* `app.js` – נקודת הכניסה הראשית של השרת[cite: 2].
-
+* `config/db.js` – הגדרת החיבור למסד הנתונים (`connectDB`)
+* `models/` – סכימות Mongoose (`products.js`, `users.js`, `orders.js`)
+* `controllers/` – לוגיקה עסקית וטיפול בבקשות (`products.js`, `users.js`, `orders.js`)
+* `routes/` – הגדרת נתיבי ה-API וחיבור לולידציות ולקונטרולרים (`products.js`, `users.js`, `orders.js`)
+* `validations/` – סכימות Joi לבדיקת תקינות הקלט (`products.js`, `users.js`, `orders.js`)
+* `middlewares/` – פונקציות ביניים: `auth.js` (`auth`, `authAdmin`), `validatejoi.js` (`validateBody`), `errors.js` (`errorHandler`, `pathNotFound`), `custom.js` (`printMsg`)
+* `utils/AppError.js` – מחלקת שגיאות מותאמת אישית היורשת מ-`Error`
+* `tests/` – בדיקות יחידה ב-Vitest מחולקות לפי שכבות (`utils/`, `validations/`, `middlewares/`, `controllers/`)
+* `app.js` – נקודת הכניסה הראשית של השרת
 ---
 
 ## 3. מוסכמות קוד וייבוא (Conventions)
@@ -42,3 +42,10 @@
 * חל איסור לבצע `push` ישיר לענף `main`[cite: 7].
 * כל פיצ'ר חדש או תיקון באג יפותחו בענף (`branch`) נפרד[cite: 7].
 * מיזוג לענף `main` יתבצע אך ורק דרך פתיחת `Pull Request` (PR) ולאחר ביצוע `Code Review` ואישור של השותפה לפרויקט[cite: 7].
+---
+
+## 6. בדיקות יחידה (Unit Testing)
+* **כלי הרצה ומיקום:** הבדיקות נכתבות ב-ES Modules עם **Vitest** וממוקמות תחת `tests/` לפי השכבות (`utils/`, `validations/`, `middlewares/`, `controllers/`).
+* **עקרונות כתיבה:** יש לבדוק התנהגות צפויה (קלט תקין, ערכי ברירת מחדל, פלט ושגיאות `AppError`) כולל מקרי קצה, ולא להסתפק במקרה תקין בלבד.
+* **בידוד תלויות:** יש לבודד רכיבים חיצוניים (כגון מסד נתונים או אימות חיצוני) בבדיקות יחידה כדי שירצו מהר וללא תלות בסביבה חיצונית.
+* **הרצה לפני commit:** יש להריץ את בדיקות ה-Vitest הרלוונטיות לפני ביצוע `commit` או פתיחת `Pull Request`.

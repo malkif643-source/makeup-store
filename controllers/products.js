@@ -18,15 +18,15 @@ export const getProductById=async(req,res,next)=>{
   try{
   const {id} =req.params;
   if(!isValidObjectId(id))
-   return res.statu(404).json({error:'Product not founf'});
+   return res.status(404).json({error:'Product not founf'});
   const product=await Product.findById(id);
   if(!product){
-     return res.statu(404).json({error:'Product not found'});
+     return res.status(404).json({error:'Product not found'});
   }
   return res.json({product});
 }
 catch(error){
-   res.statu(500).json({error:error});
+   res.status(500).json({error:error});
 }
 };
 export const addProduct =async (req,res,next)=>{

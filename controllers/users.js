@@ -31,4 +31,21 @@ export const login = async (req, res) => {
     return res.json({ user, token: generateToken(user) });
 };
 //עדכון
-const updatePassword = (req, res, next) => { };
+export const updatePassword = async (req, res) => {
+    const { currentPassword, newPassword } = req.body;
+    const userId = req.user?.id || req.params?.id || req.body?.id;
+
+    const user = await User.findById(userId);
+    if (!user) {
+        throw new AppError("user not found", 404, "not_found");
+    }
+
+    if (!(await user.comparePassword(currentPassword))) {
+        throw new AppError("invalid current password", 401, "unauthorized");
+    }
+
+    user.password = newPassword;
+    await user.save();
+
+    return res.json({ message: "password updated successfully" });
+};

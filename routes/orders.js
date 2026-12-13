@@ -5,7 +5,7 @@ import {
     addOrder,
     updateOrder,
     deleteOrder
-} from "../conrollers/orders.js";
+} from "../controllers/orders.js";
 import { validateBody } from "../middlewares/validatejoi.js";
 import { orderSchema } from "../validations/orders.js";
 

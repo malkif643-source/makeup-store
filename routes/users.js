@@ -1,5 +1,5 @@
 import { Router } from "express";
-import { register, login } from "../conrollers/users.js";
+import { register, login } from "../controllers/users.js";
 import { validateBody } from "../middlewares/validatejoi.js";
 import { registerSchema, signInSchema } from "../validations/users.js";
 

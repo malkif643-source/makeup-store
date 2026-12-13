@@ -5,7 +5,7 @@ import {
     getProductById,
     addProduct,
     updateProduct
-} from "../conrollers/products.js";
+} from "../controllers/products.js";
 import { validateBody } from "../middlewares/validatejoi.js";
 import { productSchema } from "../validations/products.js";
 
